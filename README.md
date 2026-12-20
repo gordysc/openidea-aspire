@@ -38,9 +38,18 @@ Run your AppHost, then one of these commands in the IDE:
 
 The dashboard shows in one place at a time, the tab or the panel.
 
+## Permissions
+
+| Permission | Risk | Why |
+| --- | --- | --- |
+| `process:aspire` | high | Runs the Aspire CLI, the only source of everything on the page: `ps` and `describe` for the resources, `logs` and `otel` for logs and traces. It also runs `resource <name> <command>` when you select start, stop, restart or rebuild, and never by itself. |
+| `project.read` | low | Finds the AppHost that belongs to the open project. |
+
+OpenIDEA rates every `process:` permission as high risk, because a program can do anything you can. This plugin can run `aspire` and no other program.
+
 ## Privacy
 
-The plugin only talks to the Aspire CLI on your machine. Parameters are listed by name, and environment variables, arguments and connection strings are never read into the page: their values can be secrets. Log text is shown as your app wrote it.
+The plugin has no network access of its own and sends your data nowhere: it only talks to the Aspire CLI on your machine. Parameters are listed by name, and environment variables, arguments and connection strings never reach the page: their values can be secrets. Log text is shown as your app wrote it.
 
 ## Contributing
 
@@ -48,4 +57,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). Icons, fonts and colours are by others: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not an official Aspire or Microsoft project.
+[MIT](LICENSE). Icons, fonts and colours are by others: see [NOTICE.md](NOTICE.md). This is not an official Aspire or Microsoft project.

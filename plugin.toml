@@ -1,4 +1,4 @@
-id = "local.aspire"
+id = "gordysc.aspire"
 name = "Aspire Resources"
 version = "0.3.0"
 description = "The dashboard of the running Aspire AppHost, inside the IDE: resources, live activity, logs, traces, and start, stop, restart and rebuild."
