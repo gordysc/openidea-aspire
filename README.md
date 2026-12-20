@@ -48,4 +48,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). Icons, fonts, colours and the logo are by others: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not an official Aspire or Microsoft project.
+[MIT](LICENSE). Icons, fonts and colours are by others: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not an official Aspire or Microsoft project.

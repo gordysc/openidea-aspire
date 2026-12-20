@@ -99,7 +99,7 @@ function walk(e) {
 function renderTop() {
   const ready = state.phase === "ready" && !elsewhere;
   draw($("top"), [state.host, ready && ui.page, state.dashboard], () => [
-    el("div", { class: "brand" }, el("img", { src: "./aspire.png", alt: "" }), el("b", {}, "Aspire"), state.host && el("span", { class: "cut" }, state.host.replace(/\.AppHost$/, ""))),
+    el("div", { class: "brand" }, el("img", { src: "./logo.svg", alt: "" }), el("b", {}, "Aspire"), state.host && el("span", { class: "cut" }, state.host.replace(/\.AppHost$/, ""))),
     el("div", { class: "nav", role: "tablist", "aria-label": "Pages", onkeydown: walk }, ready && [
       Object.entries(PAGES).map(([page, title]) => {
         const on = page === ui.page;
@@ -559,7 +559,7 @@ function render() {
   if (!shown) {
     draw($("empty"), [state.phase, state.message, elsewhere], () => {
       const [title, text, action] = emptyPage();
-      return [el("img", { src: "./aspire.png", alt: "" }), el("h1", {}, title), el("p", {}, text), action];
+      return [el("img", { src: "./logo.svg", alt: "" }), el("h1", {}, title), el("p", {}, text), action];
     });
     return;
   }

@@ -4,12 +4,12 @@ This plugin includes work by others, under their own licences.
 
 | What | Where | Licence |
 | --- | --- | --- |
-| [Aspire](https://github.com/microsoft/aspire): colours, layout and the logo of its dashboard | `web/style.css`, `web/aspire.png` | MIT, below |
+| [Aspire](https://github.com/microsoft/aspire): colours and layout of its dashboard | `web/style.css` | MIT, below |
 | [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | `web/icons.js` | MIT, below |
 | Geist and Geist Mono | `web/fonts/` | [OFL 1.1](web/fonts/Geist-LICENSE.txt) |
 | Poppins | `web/fonts/` | [OFL 1.1](web/fonts/Poppins-LICENSE.txt) |
 
-The Aspire name and logo belong to their owners. This is not an official Aspire or Microsoft project.
+The Aspire name belongs to its owners. This is not an official Aspire or Microsoft project.
 
 ## Aspire
 
