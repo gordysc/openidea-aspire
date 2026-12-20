@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aspire</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top" id="top"></header>
+    <main class="layout" id="layout" hidden>
+      <aside class="pane" id="pane">
+        <div class="pane-head">
+          <label class="field"><span id="search-icon"></span><input id="search" type="search" placeholder="Filter…" aria-label="Filter resources" /></label>
+        </div>
+        <div class="pane-list" id="list"></div>
+        <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the resource list" tabindex="0"></div>
+      </aside>
+      <section class="content">
+        <div class="head" id="head"></div>
+        <div class="body" id="body"></div>
+      </section>
+      <footer class="foot pane-foot" id="pane-foot"></footer>
+      <footer class="foot" id="foot"></footer>
+    </main>
+    <div class="empty" id="empty"></div>
+    <div class="menu" id="menu" role="menu" hidden></div>
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+    <script src="./icons.js"></script>
+    <script src="./layout.js"></script>
+    <script src="./telemetry.js"></script>
+    <script src="./ui.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

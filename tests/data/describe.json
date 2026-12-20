@@ -1,0 +1,642 @@
+{
+ "resources": [
+  {
+   "name": "API-jvkcrgrb",
+   "displayName": "API",
+   "resourceType": "Project",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [
+    {
+     "name": "http",
+     "displayName": "API",
+     "url": "http://localhost:3000/swagger"
+    },
+    {
+     "name": "jobs",
+     "displayName": "Jobs",
+     "url": "http://localhost:3100/jobs"
+    }
+   ],
+   "commands": {
+    "rebuild": {
+     "displayName": "Rebuild",
+     "state": "Enabled",
+     "sortOrder": 3
+    },
+    "restart": {
+     "displayName": "Restart",
+     "state": "Enabled",
+     "sortOrder": 2
+    },
+    "stop": {
+     "displayName": "Stop",
+     "state": "Enabled",
+     "sortOrder": 1
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "Project",
+   "relationships": [
+    {
+     "type": "WaitFor",
+     "resourceName": "Migrations-ydppccch"
+    },
+    {
+     "type": "WaitFor",
+     "resourceName": "Database"
+    },
+    {
+     "type": "WaitFor",
+     "resourceName": "shop-redis"
+    },
+    {
+     "type": "WaitFor",
+     "resourceName": "shop-mailpit"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "Database"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "shop-redis"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "shop-mailpit"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "shop-rustfs"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "login-client-id"
+    }
+   ],
+   "healthReports": {},
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "Console-cdmkcqhq",
+   "displayName": "Console",
+   "resourceType": "Executable",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [
+    {
+     "name": "http",
+     "displayName": "Console",
+     "url": "http://localhost:5174"
+    }
+   ],
+   "commands": {
+    "restart": {
+     "displayName": "Restart",
+     "state": "Enabled",
+     "sortOrder": 2
+    },
+    "stop": {
+     "displayName": "Stop",
+     "state": "Enabled",
+     "sortOrder": 1
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "Vite",
+   "relationships": [
+    {
+     "type": "WaitFor",
+     "resourceName": "shop-redis"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "shop-redis"
+    }
+   ],
+   "healthReports": {},
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "Database",
+   "displayName": "Database",
+   "resourceType": "PostgresDatabaseResource",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {},
+   "environment": {},
+   "resourceTypeDisplayName": "PostgreSQL Database",
+   "relationships": [
+    {
+     "type": "Parent",
+     "resourceName": "shop-postgres"
+    }
+   ],
+   "healthReports": {
+    "Database_check": {
+     "status": "Healthy"
+    }
+   },
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "login-client-id",
+   "displayName": "login-client-id",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "login-client-secret",
+   "displayName": "login-client-secret",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "login-tenant-id",
+   "displayName": "login-tenant-id",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "Migrations-ydppccch",
+   "displayName": "Migrations",
+   "resourceType": "Project",
+   "state": "Finished",
+   "urls": [],
+   "commands": {
+    "rebuild": {
+     "displayName": "Rebuild",
+     "state": "Enabled",
+     "sortOrder": 3
+    },
+    "start": {
+     "displayName": "Start",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "Project",
+   "relationships": [
+    {
+     "type": "WaitFor",
+     "resourceName": "Database"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "Database"
+    }
+   ],
+   "healthReports": {},
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "postgres-password",
+   "displayName": "postgres-password",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "postgres-user",
+   "displayName": "postgres-user",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "rustfs-access-key",
+   "displayName": "rustfs-access-key",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "rustfs-secret-key",
+   "displayName": "rustfs-secret-key",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "Studio-htjxexpu",
+   "displayName": "Studio",
+   "resourceType": "Executable",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [
+    {
+     "name": "http",
+     "displayName": "Studio",
+     "url": "http://localhost:5173"
+    }
+   ],
+   "commands": {
+    "restart": {
+     "displayName": "Restart",
+     "state": "Enabled",
+     "sortOrder": 2
+    },
+    "stop": {
+     "displayName": "Stop",
+     "state": "Enabled",
+     "sortOrder": 1
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "Vite",
+   "relationships": [
+    {
+     "type": "WaitFor",
+     "resourceName": "API-jvkcrgrb"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "API-jvkcrgrb"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "API-jvkcrgrb"
+    }
+   ],
+   "healthReports": {},
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "shop-mailpit",
+   "displayName": "Mailpit",
+   "resourceType": "Container",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [
+    {
+     "name": "http",
+     "displayName": "Email",
+     "url": "http://localhost:8025"
+    },
+    {
+     "name": "smtp",
+     "displayName": null,
+     "url": "smtp://localhost:1025"
+    }
+   ],
+   "commands": {
+    "restart": {
+     "displayName": "Restart",
+     "state": "Enabled",
+     "sortOrder": 2
+    },
+    "stop": {
+     "displayName": "Stop",
+     "state": "Enabled",
+     "sortOrder": 1
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "Container",
+   "relationships": [],
+   "healthReports": {
+    "Mailpit_check": {
+     "status": "Healthy"
+    }
+   },
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "shop-postgres",
+   "displayName": "Postgres",
+   "resourceType": "Container",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [
+    {
+     "name": "tcp",
+     "displayName": null,
+     "url": "tcp://localhost:5432"
+    }
+   ],
+   "commands": {
+    "restart": {
+     "displayName": "Restart",
+     "state": "Enabled",
+     "sortOrder": 2
+    },
+    "stop": {
+     "displayName": "Stop",
+     "state": "Enabled",
+     "sortOrder": 1
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "PostgreSQL Server",
+   "relationships": [],
+   "healthReports": {
+    "Postgres_check": {
+     "status": "Healthy"
+    }
+   },
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "shop-redis",
+   "displayName": "Redis",
+   "resourceType": "Container",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [
+    {
+     "name": "tcp",
+     "displayName": null,
+     "url": "rediss://localhost:6379"
+    },
+    {
+     "name": "http",
+     "displayName": "Manage (Insights)",
+     "url": "https://localhost:5540/"
+    }
+   ],
+   "commands": {
+    "restart": {
+     "displayName": "Restart",
+     "state": "Enabled",
+     "sortOrder": 2
+    },
+    "stop": {
+     "displayName": "Stop",
+     "state": "Enabled",
+     "sortOrder": 1
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "Redis",
+   "relationships": [],
+   "healthReports": {
+    "Redis_check": {
+     "status": "Healthy"
+    }
+   },
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "shop-rustfs",
+   "displayName": "RustFS",
+   "resourceType": "Container",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [
+    {
+     "name": "console",
+     "displayName": "Console",
+     "url": "http://localhost:9001"
+    },
+    {
+     "name": "http",
+     "displayName": "Storage",
+     "url": "http://localhost:9000"
+    }
+   ],
+   "commands": {
+    "restart": {
+     "displayName": "Restart",
+     "state": "Enabled",
+     "sortOrder": 2
+    },
+    "stop": {
+     "displayName": "Stop",
+     "state": "Enabled",
+     "sortOrder": 1
+    }
+   },
+   "environment": {
+    "SECRET": "do-not-show"
+   },
+   "resourceTypeDisplayName": "Container",
+   "relationships": [
+    {
+     "type": "Reference",
+     "resourceName": "shop-rustfs"
+    },
+    {
+     "type": "Reference",
+     "resourceName": "rustfs-access-key"
+    }
+   ],
+   "healthReports": {
+    "RustFS_check": {
+     "status": "Healthy"
+    }
+   },
+   "startTimestamp": "2026-12-20T15:31:47Z"
+  },
+  {
+   "name": "payments-api-key",
+   "displayName": "payments-api-key",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "payments-client-id",
+   "displayName": "payments-client-id",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  },
+  {
+   "name": "payments-cookie-password",
+   "displayName": "payments-cookie-password",
+   "resourceType": "Parameter",
+   "state": "Running",
+   "healthStatus": "Healthy",
+   "urls": [],
+   "commands": {
+    "delete-parameter": {
+     "displayName": "Delete parameter",
+     "state": "Enabled",
+     "sortOrder": 1
+    },
+    "set-parameter": {
+     "displayName": "Set parameter",
+     "state": "Enabled",
+     "sortOrder": 0
+    }
+   },
+   "environment": {},
+   "resourceTypeDisplayName": "Parameter",
+   "relationships": [],
+   "healthReports": {}
+  }
+ ]
+}

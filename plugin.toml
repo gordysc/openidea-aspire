@@ -1,0 +1,50 @@
+id = "local.aspire"
+name = "Aspire Resources"
+version = "0.3.0"
+description = "The dashboard of the running Aspire AppHost, inside the IDE: resources, live activity, logs, traces, and start, stop, restart and rebuild."
+license = "MIT"
+homepage = "https://github.com/gordysc/openidea-aspire"
+categories = ["tools"]
+icon = "icons/aspire.svg"
+engines.openidea = "^1.23"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:resources", "on-view:dashboard"]
+
+[capabilities]
+required = ["project.read", "process:aspire"]
+
+[capabilities.reasons]
+"project.read" = "Finds the AppHost that belongs to the open project."
+"process:aspire" = "Reads resources, logs and traces, and starts or stops resources, with the Aspire CLI."
+
+[[contributes.views]]
+id = "resources"
+title = "Aspire"
+icon = "icons/aspire.svg"
+location = "bottom"
+web = "web/index.html"
+header = "none"
+
+[[contributes.webTabs]]
+id = "dashboard"
+title = "Aspire"
+icon = "icons/aspire.svg"
+web = "web/index.html"
+
+[[contributes.commands]]
+id = "open"
+title = "Open Aspire Dashboard"
+category = "Aspire"
+icon = "icons/aspire.svg"
+
+[[contributes.commands]]
+id = "show"
+title = "Show Aspire Tool Window"
+category = "Aspire"
+icon = "icons/aspire.svg"
+
+[[contributes.commands]]
+id = "dashboard"
+title = "Open Aspire Dashboard in Browser"
+category = "Aspire"
+icon = "external-link"
