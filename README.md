@@ -53,7 +53,7 @@ The plugin has no network access of its own and sends your data nowhere: it only
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a bug or have an idea? [Open an issue](https://github.com/gordysc/openidea-aspire/issues). Pull requests from others aren't accepted: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
