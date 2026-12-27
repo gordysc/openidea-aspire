@@ -133,12 +133,13 @@ function row(r, depth) {
   const url = webUrls(r)[0];
   const useless = (ui.page !== "overview" && isParam(r)) || (ui.page === "console" && !hasConsole(r));
   const toggle = r.can.includes("start") && !r.can.includes("stop") ? "start" : "stop";
-  return el("div", { class: `row ${on ? "selected" : ""} ${depth ? "child" : ""} ${useless && !on ? "dim" : ""}`, style: { "--depth": depth, ...(isParam(r) ? { "--accent": "var(--param)" } : {}) } },
+  const quiet = isParam(r) && s.tone === "good"; // "Running" says nothing about a value
+  return el("div", { class: `row ${quiet ? "slim" : ""} ${on ? "selected" : ""} ${depth ? "child" : ""} ${useless && !on ? "dim" : ""}`, style: { "--depth": depth, ...(isParam(r) ? { "--accent": "var(--param)" } : {}) } },
     el("button", { class: "row-link", "data-id": `row:${r.label}`, "aria-current": on ? "true" : null, onclick: () => go({ selected: r.label, trace: null }) },
       tile(r),
       el("span", { class: "row-text" },
         el("span", { class: "row-name cut" }, r.label),
-        el("span", { class: "row-sub" }, dot(s.tone), s.text, errors ? el("span", { class: "problem" }, plural(errors, "error")) : el("span", { class: "row-since" }, since(r))))),
+        quiet ? null : el("span", { class: "row-sub" }, dot(s.tone), s.text, errors ? el("span", { class: "problem" }, plural(errors, "error")) : el("span", { class: "row-since" }, since(r))))),
     !isParam(r) && el("div", { class: "row-actions" },
       url && el("button", { class: "act", "data-id": `open:${r.label}`, title: `Open ${url.url}`, "aria-label": `Open ${r.label}`, onclick: () => open(url.url) }, icon("open")),
       hasConsole(r) && el("button", { class: "act plain", "data-id": `toggle:${r.label}`, title: `${COMMANDS[toggle][1]} ${r.label}`, "aria-label": `${COMMANDS[toggle][1]} ${r.label}`, disabled: !doable(r, toggle), onclick: () => run(r, toggle) }, icon(COMMANDS[toggle][0])),
@@ -169,7 +170,6 @@ function renderList() {
       lists.some(Boolean) ? null : el("p", { class: "hint" }, `No resource matches “${search}”.`),
     ];
   });
-  draw($("pane-foot"), [tops.length, keys.length], () => counts().childNodes.length && [...counts().childNodes]);
 }
 const counts = () => el("span", { class: "row-counts" },
   el("span", { title: plural(apps().length, "resource") }, icon("apps"), String(apps().length)),
@@ -260,16 +260,21 @@ function homePage(body) {
   const order = ["good", "busy", "warn", "bad", "done", "off"];
   const legend = [...groups].sort((a, b) => order.indexOf(a[1].tone) - order.indexOf(b[1].tone));
   const started = list.filter((s) => !persistent(s.r) && s.r.started && !s.r.parents.length).map((s) => s.r.started).sort()[0];
-  const missing = params().filter((p) => status(p).tone !== "good").length;
-  const tone = bad.length || missing ? "bad" : busy.length ? "busy" : "good";
-  const headline = bad.length === 1 ? `${bad[0].r.label} needs attention` : bad.length ? `${bad.length} resources need attention` : missing ? `${plural(missing, "parameter")} ${missing === 1 ? "needs" : "need"} a value` : busy.length ? `${plural(busy.length, "resource")} on the way` : "No resources need attention";
+  const missing = params().filter((p) => status(p).tone !== "good");
+  const culprits = bad.length ? bad.map((s) => s.r) : missing;
+  const tone = culprits.length ? "bad" : busy.length ? "busy" : "good";
+  const headline = bad.length === 1 ? `${bad[0].r.label} needs attention` : bad.length ? `${bad.length} resources need attention` : missing.length === 1 ? `${missing[0].label} needs a value` : missing.length ? `${missing.length} parameters need a value` : busy.length ? `${plural(busy.length, "resource")} on the way` : "No resources need attention";
   const errors = structured.filter((l) => severityTone(l.severity) === "bad").slice(-5).reverse();
   const failed = traces.filter((t) => t.error).slice(0, 5);
   const now = Date.now();
   const act = activity(spans, now);
-  pane(body, [headline, tone, legend, started, errors.map((l) => [l.n, l.time]), failed.map((t) => t.id), structured.length, traces.length, act && [Math.floor(now / 5000), act.total]], () => [
+  pane(body, [headline, tone, culprits.map((r) => r.label), legend, started, errors.map((l) => [l.n, l.time]), failed.map((t) => t.id), structured.length, traces.length, act && [Math.floor(now / 5000), act.total]], () => [
     el("section", { class: "card hero", style: { "--state": TONE_COLOR[tone] } },
-      el("div", { class: "hero-main" }, el("span", { class: "hero-icon" }, icon(TONE_ICON[tone], 24)), el("div", {}, el("h1", {}, headline), started && el("p", { class: "muted" }, `Started ${moment(started)}`))),
+      el("div", { class: "hero-main" }, el("span", { class: "hero-icon" }, icon(TONE_ICON[tone], 24)), el("div", { class: "hero-text" },
+        el("h1", {}, culprits.length === 1 ? el("button", { "data-id": "culprit", title: `Show ${culprits[0].label}`, onclick: () => go({ selected: culprits[0].label }) }, headline) : headline),
+        culprits.length > 1
+          ? el("p", {}, culprits.slice(0, 4).map((r) => el("button", { class: "link", "data-id": `culprit:${r.label}`, onclick: () => go({ selected: r.label }) }, r.label)), culprits.length > 4 && el("span", { class: "muted" }, `and ${culprits.length - 4} more`))
+          : started && el("p", { class: "muted" }, `Started ${moment(started)}`))),
       el("div", { class: "bar", "aria-hidden": "true" }, legend.map(([, g]) => el("i", { style: { flex: g.n, background: TONE_COLOR[g.tone] } }))),
       el("div", { class: "legend" }, legend.map(([text, g]) => el("span", {}, dot(g.tone), el("b", {}, String(g.n)), text)))),
     el("section", { class: "card activity" },
@@ -495,7 +500,7 @@ function tracesPage(body, r) {
     el("div", { class: "thead" }, el("span", {}, "Timestamp"), el("span", {}, "Name"), el("span", { class: "of" }, "Spans"), el("span", {}, "Duration")),
     list.map((t) => el("button", { class: `record ${t.error ? "bad" : ""}`, "data-id": `trace:${t.id}`, onclick: () => go({ trace: t.id }) },
       el("time", {}, precise(t.time)),
-      el("span", { class: "cut", title: t.title }, t.title, el("span", { class: "short mono" }, t.id.slice(0, 7))),
+      el("span", { class: "trace-name" }, t.error && el("span", { class: "t-bad", role: "img", "aria-label": "Failed", title: "Failed" }, icon("error", 14)), el("span", { class: "cut", title: t.title }, t.title, el("span", { class: "short mono" }, t.id.slice(0, 7)))),
       el("span", { class: "services" }, t.services.map(([name, n]) => el("span", { class: "service", style: { "--tint": tint(name) } }, `${name} (${n})`))),
       el("span", { class: "took" }, el("i", { style: { "--part": `${(t.ms / longest) * 100}%` } }), el("b", {}, ms(t.ms))))),
     list.length ? null : hint(filter && traces.length ? `No trace matches “${filter}”.` : `No traces${r ? ` through ${r.label}` : ""} yet. They show up as soon as your app handles a request.`),
@@ -516,7 +521,7 @@ function tracePage(body) {
         const [left, size] = [(offset / total) * 100, ((s.ms || 0) / total) * 100];
         const late = left + size > 75;
         return tip(el("div", { class: "span", tabindex: "0", style: { "--tint": tint(s.source) } },
-          el("span", { class: "span-name", style: { "--depth": Math.min(depth, 10) } }, s.error && el("span", { class: "t-bad" }, icon("error", 14)), el("b", { style: { "font-weight": 600 } }, s.source), el("span", { class: "cut" }, s.name)),
+          el("span", { class: "span-name", style: { "--depth": Math.min(depth, 10) } }, s.error && el("span", { class: "t-bad", role: "img", "aria-label": "Failed" }, icon("error", 14)), el("b", { style: { "font-weight": 600 } }, s.source), el("span", { class: "cut" }, s.name)),
           el("div", { class: "lane" }, el("i", { style: { left: `${Math.min(left, 99.7)}%`, width: `${size}%` } }), el("em", { class: late && left < 15 ? "inside" : null, style: late && left < 15 ? { right: `${Math.max(0, 100 - left - size)}%` } : late ? { right: `${100 - left}%` } : { left: `max(${left + size}%, calc(${left}% + 3px))` } }, ms(s.ms)))),
           s.name, [`${ms(s.ms)}, starts after ${ms(offset)}`, s.destination ? `${s.source} to ${s.destination}` : s.source, s.error && (s.message ? `Failed: ${s.message}` : "Failed")]);
       }),
@@ -531,11 +536,12 @@ function renderFoot() {
   const s = r && status(r);
   const total = ui.page === "structured" ? [structuredShown().length, "structured log"] : ui.page === "traces" && !ui.trace ? [tracesShown().length, "trace"] : ui.page === "console" && logs.name ? [logs.lines.length, "line"] : null;
   const urls = r ? webUrls(r) : [];
-  draw($("foot"), [r && [r.label, s, r.type, r.started, persistent(r), urls], total], () => [
+  $("foot").hidden = ui.page === "overview"; // its cards say all this
+  draw($("foot"), [r && [r.label, s, r.type, r.started, persistent(r), urls], total, ui.collapsed], () => [
     r && [
-      el("span", { class: "pill", style: { "--state": TONE_COLOR[s.tone] } }, icon(TONE_ICON[s.tone], 14), s.text),
+      ui.collapsed && el("span", { class: "pill", style: { "--state": TONE_COLOR[s.tone] } }, icon(TONE_ICON[s.tone], 14), s.text),
       el("span", { class: "cut" }, r.type + (persistent(r) ? " (persistent)" : ""), r.started && s.tone === "good" ? ` · Started ${moment(r.started)}` : ""),
-      urls.slice(0, 3).map((u) => el("button", { class: "link cut", "data-id": u.url, title: u.url, onclick: () => open(u.url) }, u.label)),
+      el("span", { class: "links" }, urls.slice(0, 3).map((u) => el("button", { class: "link", "data-id": u.url, title: u.url, onclick: () => open(u.url) }, u.label))),
     ],
     total && el("span", { class: "total" }, "Showing ", el("b", {}, plural(...total))),
   ]);

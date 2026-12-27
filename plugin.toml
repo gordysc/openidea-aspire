@@ -20,7 +20,7 @@ required = ["project.read", "process:aspire"]
 [[contributes.views]]
 id = "resources"
 title = "Aspire"
-icon = "icons/aspire.svg"
+icon = "icons/toolwindow.svg"
 location = "bottom"
 web = "web/index.html"
 header = "none"
@@ -28,20 +28,20 @@ header = "none"
 [[contributes.webTabs]]
 id = "dashboard"
 title = "Aspire"
-icon = "icons/aspire.svg"
+icon = "icons/toolwindow.svg"
 web = "web/index.html"
 
 [[contributes.commands]]
 id = "open"
 title = "Open Aspire Dashboard"
 category = "Aspire"
-icon = "icons/aspire.svg"
+icon = "icons/toolwindow.svg"
 
 [[contributes.commands]]
 id = "show"
 title = "Show Aspire Tool Window"
 category = "Aspire"
-icon = "icons/aspire.svg"
+icon = "icons/toolwindow.svg"
 
 [[contributes.commands]]
 id = "dashboard"
