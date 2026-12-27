@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports, ideas and pull requests are welcome. For a larger change, open an issue first, so we can agree on the direction before you write it.
+Bug reports and ideas are welcome: [open an issue](https://github.com/gordysc/openidea-aspire/issues). This repository doesn't take pull requests from others; only its maintainer can open them. The code is under the [MIT License](LICENSE), so you can change it in a fork, and the rest of this page helps with that.
 
 ## Reporting a bug
 
@@ -27,7 +27,7 @@ The plugin in `src/` runs the Aspire CLI (`ps`, `describe`, `logs` and `otel`, m
 
 The page is plain JavaScript and CSS, with no build step or dependencies.
 
-## Before you open a pull request
+## Checking a change
 
 ```sh
 cargo fmt --check
@@ -37,18 +37,13 @@ node --test tests/
 openidea-plugin build
 ```
 
-Please also:
+Also:
 
 - add a test for what you fix or add in `src/`, `web/telemetry.js` or `web/layout.js`
 - try a change to the page in the IDE, in light and dark, as a tab and in the bottom panel
-- add a screenshot to the pull request if the page looks different
 
 ## Rules to keep
 
 - **Secrets stay out.** `src/model.rs` lists the properties that may be read. Don't add environment variables, arguments, connection strings or parameter values, and don't send span attributes to the page.
 - **Text stays text.** Logs and names come from the running app. Put them on the page with `el()`, never as HTML.
 - **Few processes.** The IDE allows a plugin eight at a time, and six are in use, so that two actions can run.
-
-## License
-
-By contributing, you agree that your work is under the [MIT License](LICENSE).
