@@ -1,6 +1,6 @@
 id = "gordysc.aspire"
 name = "Aspire Resources"
-version = "0.3.0"
+version = "0.4.0"
 description = "The dashboard of the running Aspire AppHost, inside the IDE: resources, live activity, logs, traces, and start, stop, restart and rebuild."
 license = "MIT"
 homepage = "https://github.com/gordysc/openidea-aspire"
